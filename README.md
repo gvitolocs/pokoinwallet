@@ -1,0 +1,103 @@
+# Pokoin
+
+Pokoin e un wallet Flutter con backend blockchain node su Firebase Functions + Firestore.
+
+## Stack
+
+- **Client**: Flutter (iOS / Android / Web)
+- **Node API**: Firebase Functions v2 (Node 20, TypeScript)
+- **Persistence**: Cloud Firestore
+- **Deploy target**: Firebase project `pokoin`
+
+## Cosa e stato implementato
+
+- UI wallet moderna in Flutter (`lib/main.dart`)
+- Primo node API deployabile (`functions/src/index.ts`)
+- Blockchain persistente con:
+  - genesis iniziale
+  - mempool
+  - validazione transazioni con firma `ed25519`
+  - mining manuale con reward + fee
+  - ledger account-based con nonce anti-replay
+- Firestore rules bloccate a client diretto (scritture solo via Functions)
+
+## Avvio app Flutter
+
+```bash
+flutter pub get
+flutter run -d chrome
+```
+
+## Setup first node su Firebase
+
+### 1) Seleziona il progetto Firebase
+
+```bash
+firebase use pokoin
+```
+
+Se il project ID e diverso da `pokoin`, aggiorna `.firebaserc`.
+
+### 2) Configura env del node
+
+```bash
+cp functions/.env.example functions/.env
+```
+
+Imposta almeno `POKOIN_ADMIN_TOKEN` con un valore lungo e casuale.
+
+### 3) Installa e builda Functions
+
+```bash
+cd functions
+npm install
+npm run build
+```
+
+### 4) Deploy
+
+```bash
+cd ..
+firebase deploy --only functions,firestore:rules
+```
+
+## API del node
+
+Base URL dopo deploy:
+
+`https://europe-west1-<project-id>.cloudfunctions.net/nodeApi`
+
+Endpoint:
+
+- `GET /health`
+- `GET /v1/chain/head`
+- `GET /v1/chain/blocks?limit=20&fromHeight=0`
+- `GET /v1/accounts/:address/balance`
+- `GET /v1/mempool`
+- `POST /v1/transactions`
+- `POST /v1/mine` (richiede header `x-node-token: <POKOIN_ADMIN_TOKEN>`)
+
+### Esempio submit transaction
+
+```json
+{
+  "from": "pk_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "to": "pk_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "amount": 25,
+  "fee": 1,
+  "nonce": 1,
+  "timestamp": 1760000000000,
+  "publicKey": "<64 hex chars>",
+  "signature": "<128 hex chars>"
+}
+```
+
+## Nota produzione
+
+Questa e una base robusta per il primo nodo, ma per produzione completa servono ancora:
+
+- multi-node consensus reale (BFT/PoS), non solo single writer
+- chiavi wallet in secure enclave / HSM
+- auth utente + rate limiting + WAF
+- monitoraggio, alerting, disaster recovery
+- audit sicurezza e test di carico
