@@ -28,6 +28,13 @@ flutter pub get
 flutter run -d chrome
 ```
 
+## Firebase
+
+This repository has no default Firebase project and no Firestore rules.
+The Firestore rules for the Pokoin project live in the cardvault repository
+(`pokemon_card_vault/firestore.rules`) and are deployed only from there.
+Deploying the functions from here needs an explicit `--project`; nothing here is deployed today.
+
 ## Setup first node su Firebase
 
 ### 1) Seleziona il progetto Firebase

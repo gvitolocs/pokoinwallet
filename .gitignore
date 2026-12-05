@@ -48,3 +48,6 @@ app.*.map.json
 /functions/node_modules/
 /functions/lib/
 /functions/.env
+
+# Local Firebase project binding (never commit)
+.firebaserc
