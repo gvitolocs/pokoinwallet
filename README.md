@@ -7,7 +7,7 @@ Pokoin e un wallet Flutter con backend blockchain node su Firebase Functions + F
 - **Client**: Flutter (iOS / Android / Web)
 - **Node API**: Firebase Functions v2 (Node 20, TypeScript)
 - **Persistence**: Cloud Firestore
-- **Deploy target**: Firebase project `pokoin`
+- **Deploy target**: nessun progetto predefinito (vedi la sezione [Firebase](#firebase))
 
 ## Cosa e stato implementato
 
@@ -19,7 +19,7 @@ Pokoin e un wallet Flutter con backend blockchain node su Firebase Functions + F
   - validazione transazioni con firma `ed25519`
   - mining manuale con reward + fee
   - ledger account-based con nonce anti-replay
-- Firestore rules bloccate a client diretto (scritture solo via Functions)
+- Le Firestore rules vivono nel repository cardvault (vedi la sezione [Firebase](#firebase))
 
 ## Avvio app Flutter
 
@@ -39,11 +39,8 @@ Deploying the functions from here needs an explicit `--project`; nothing here is
 
 ### 1) Seleziona il progetto Firebase
 
-```bash
-firebase use pokoin
-```
-
-Se il project ID e diverso da `pokoin`, aggiorna `.firebaserc`.
+Questo repo non ha un progetto Firebase predefinito: passa sempre il project ID con
+`--project <project-id>` a ogni comando `firebase`.
 
 ### 2) Configura env del node
 
@@ -65,8 +62,10 @@ npm run build
 
 ```bash
 cd ..
-firebase deploy --only functions,firestore:rules
+firebase deploy --only functions --project <project-id>
 ```
+
+Oggi nulla di questo repo viene deployato.
 
 ## API del node
 
