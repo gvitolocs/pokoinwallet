@@ -1,9 +1,0 @@
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // All writes must happen through the node API in Cloud Functions.
-    match /{document=**} {
-      allow read, write: if false;
-    }
-  }
-}
