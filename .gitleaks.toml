@@ -1,0 +1,17 @@
+# Gitleaks policy for pokoinwallet.
+#
+# The default rule set is enabled via [extend] below; it covers the common
+# credential patterns (cloud keys, tokens, private keys) without any entry of
+# our own.
+#
+# Allowlist entries are added only when a finding is confirmed to be a false
+# positive that cannot be fixed in the code. Each entry must carry a one-line
+# description and stay as narrow as possible: `paths` only for data files that
+# cannot hold a credential, or a `regexTarget = "line"` entry with a `regexes`
+# list anchored on the identifier for code. The secret-gate CI job (see
+# .github/workflows/secrets-ci.yml)
+# fails when this file changes in the same range it scans, so policy changes
+# ship as their own pull request before any other change lands.
+
+[extend]
+useDefault = true
